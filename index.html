@@ -8,11 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: confident, plain, a fresh engineer showing real work
-   IDEA: a survey map of the journey from first C program to deep learning
-   PICTURE: contour map with six project landmarks joined by a magenta route
-   COLOUR and TYPE: white page, light grey panels, grey contours, blue route; Overpass
-   LAYOUT: map full bleed, a legend panel holds name and contacts; sections below */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121212);--sea:light-dark(#f2f2f2,#1e1e1e);--ink:light-dark(#111111,#ececec);
 --soft:light-dark(#555555,#a6a6a6);--contour:light-dark(#9e9e9e,#6b6b6b);--route:light-dark(#1a5fd0,#6ea8fe);
@@ -121,7 +116,7 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1p
     <h2>About me</h2>
     <p>My thesis checks whether a TB screening model that scores 95 to 99% on its own data still works at a hospital it has never seen. I tested this at 4 hospitals using 6 public datasets.</p>
     <p>I have a B.Sc. in Computer Science and Engineering from Daffodil International University, with a major in Artificial Intelligence and a CGPA of 3.45. I started with C and data structures, then moved to object-oriented Java, relational databases and REST APIs, deep learning for medical imaging, and most recently AI tools that read documents and answer questions about data.</p>
-    <p>I also design user interfaces for freelance clients and tutor students at Future Cadet Academy. Both jobs have taught me to explain technical ideas clearly and to turn what people ask for into something they can use.</p>
+    <p>I also design user interfaces for freelance clients and tutor students at Future Cadet Academy. In both jobs I explain technical ideas clearly and turn what people ask for into something they can use.</p>
   </div>
   <div class="facts">
     <div class="fact"><b>92.9%</b><span>test accuracy, TB X-ray model</span></div>
@@ -159,7 +154,7 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1p
   </div>
 </div></section>
 
-<footer>© 2026 Md Ebney Sabit · Built from my GitHub projects</footer>
+<footer>© 2026 Md Ebney Sabit</footer>
 
 <script>
 {
@@ -175,7 +170,7 @@ const projects=[
  {id:'da',no:'AI agent · Live demo',t:'Conversational AI agent for data and documents',repo:'data-analysis-agent',
   live:'https://data-analysis-agent-iwfy.onrender.com/',
   tags:['Python','Claude Managed Agents','FastAPI','PostgreSQL','DuckDB','SQL','Row-level security'],
-  pts:['Ask a business question in chat: a Claude agent finds the metric, writes SQL, runs it read-only and answers with the numbers, a chart, the SQL and its caveats.','Every key number in an answer is checked against a query result, and quotes from documents are checked word for word.','Uploaded CSV and Excel files become profiled tables: types, outliers, duplicates, and suspected personal data locked until the user allows it.','Safety in layers: an SQL guard, a read-only role, row-level security, a sandboxed DuckDB and spending caps.','Calls 12 custom tools (SQL, file profiling, document retrieval, project health checks, charts). Tested with 196 automated tests; I also wrote a 70-question benchmark for it.','Delay-risk warnings and weekly status reports for project managers; amounts in taka, crore and lakh. The live demo runs offline, with no AI calls.']},
+  pts:['Ask a business question in chat: a Claude agent finds the metric, writes SQL, runs it read-only and answers with the numbers, a chart, the SQL and its caveats.','The main numbers in each answer are checked against query results, and quotes from documents are checked word for word.','Uploaded CSV and Excel files become profiled tables: types, outliers, duplicates, and suspected personal data locked until the user allows it.','Protected by an SQL guard, a read-only role, row-level security, a sandboxed DuckDB and spending caps.','Calls 12 custom tools (SQL, file profiling, document retrieval, project health checks, charts). Tested with 196 automated tests; I also wrote a 70-question benchmark for it.','Delay-risk warnings and weekly status reports for project managers; amounts in taka, crore and lakh. The live demo runs offline, with no AI calls.']},
  {id:'tb',no:'Deep learning',t:'Tuberculosis detection from chest X-rays',repo:'tuberculosis-detection-xray',
   tags:['Python','TensorFlow/Keras','DenseNet121','OpenCV','scikit-learn','Grad-CAM'],
   pts:['Fine-tuned an ImageNet-pretrained DenseNet121 on 4,200 chest X-rays (3,500 normal, 700 TB), split 80/10/10.','Handled the 5:1 class imbalance with a custom weighted loss and image augmentation.','92.9% accuracy on 420 unseen test images; TB recall (57%) is the next thing to improve.','Grad-CAM heatmaps show which lung regions drive each prediction.']},
@@ -193,7 +188,7 @@ const projects=[
   pts:['Accounts, goals in 4 categories with progress bars, calorie, water, sleep and mood logs, and a BMI calculator.','Uses abstraction, inheritance, encapsulation and polymorphism.']},
  {id:'hos',no:'Data structures',t:'Hospital patient management system',repo:'Hospital-Management-System',
   tags:['C++','Linked list','Queue','Stack'],
-  pts:['Serves emergency patients before normal ones using a linked list, a queue and two stacks.','Recursive display that restores each structure afterwards.']},
+  pts:['Serves emergency patients before normal ones using a linked list, a queue and two stacks.','Prints the queue and stacks with recursive functions.']},
  {id:'stu',no:'C programming',t:'Student record and friendship network',repo:'Student-Friendship-Record-Management-System',
   tags:['C','File handling','Linked lists'],
   pts:['Admin-protected student records with add, search and edit, saved to file.','Friendship network that finds common friends with nested linked lists.']}
@@ -202,7 +197,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const tags=a=>'<div class="meta">'+a.map(x=>`<span class="tag">${esc(x)}</span>`).join('')+'</div>';
 const card=p=>`<article class="proj${p.id==='th'?' featured':''}" id="p-${p.id}"><div style="display:flex;flex-direction:column;gap:10px">
  <span class="no">${esc(p.no)}</span><h3>${esc(p.t)}</h3>${tags(p.tags)}<ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
- ${p.repo?`<div class="links">${p.live?`<a class="more" href="${p.live}">Try the live demo →</a>`:''}<a class="more" href="${GH+p.repo}">View code on GitHub →</a></div>`:'<span class="note">Private repository. Code available on request.</span>'}</div>${p.id==='th'?metrics:''}</article>`;
+ ${p.repo?`<div class="links">${p.live?`<a class="more" href="${p.live}">Try the live demo</a>`:''}<a class="more" href="${GH+p.repo}">View code on GitHub</a></div>`:'<span class="note">Private repository. Code available on request.</span>'}</div>${p.id==='th'?metrics:''}</article>`;
 const metrics=`<div class="bars"><h3 style="font-size:17px">Why testing at new hospitals matters</h3>
  ${[['Pakistan, same hospital',100,'1.000'],['Pakistan, new hospital',83.4,'0.834'],['Pooled data, own split',99.99,'0.9999'],['Pooled data, real hospitals',79,'0.44 to 0.79']].map(([k,v,t])=>`<div class="bar"><span>${k}</span><div><i style="width:${v}%"></i></div><b>${t}</b></div>`).join('')}
  <p class="note">AUC, where 1.0 is perfect. The last bar shows the best real-hospital result.</p></div>`;
